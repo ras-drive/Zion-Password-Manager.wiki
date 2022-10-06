@@ -1,16 +1,9 @@
 ## How to test it?
-### If you want to test the webserver with the database...
+### If you want to test the web server with the database...
 
-start a postgresql server with
-```js
-// from .env: DATABASE_URL=postgres://postgres:password@localhost/postgres
-user = "postgres"
-password = "password"
-database_name = "postgres"
-host = "localhost"
-port = 5432
-```
-this will let Diesel connect to it
+setup a mongodb account, make a database called users and get a connection key.
+set an environment variable to the connection key, it should look something like this
+(MONGODB_URI=mongodb+srv://user:[password@users.somedata.mongodb.net](mailto:password@users.somedata.mongodb.net)/")
 
 ```shell
 cargo run 
@@ -22,4 +15,9 @@ cargo install cargo-watch
 then
 ```shell
 cargo watch -x run
+```
+
+to test(obviously needs database)
+```shell
+cargo test
 ```
