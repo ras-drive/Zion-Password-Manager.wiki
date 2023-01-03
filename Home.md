@@ -1,23 +1,38 @@
-## How to test it?
-### If you want to test the web server with the database...
+## Testing the project
 
-setup a mongodb account, make a database called users and get a connection key.
-set an environment variable to the connection key, it should look something like this
-(MONGODB_URI=mongodb+srv://user:[password@users.somedata.mongodb.net](mailto:password@users.somedata.mongodb.net)/")
+First things first, if you aren't using Docker you need to setup a postgresql database
+
+Any of the links below explain how to setup a postgresql database so
+pick your distributions (if yours isn't listed I prefer the Arch Docs)
+
+* [Debian](https://wiki.debian.org/PostgreSql)
+* [Fedora](https://docs.fedoraproject.org/en-US/quick-docs/postgresql/)
+* [Arch](https://wiki.archlinux.org/title/PostgreSQL)
+
+You need to make sure you have a [Rust](https://www.rust-lang.org/learn/get-started) toolchain installed.
+
+You also need to make sure you are using node 16, NVM (Node Version Manager) is the easiest way to do this.
+
+[NVM](https://github.com/nvm-sh/nvm)
+
+then you can just run
 
 ```shell
-cargo run 
-```
-or if you want to reload on changes
-```shell
-cargo install cargo-watch
-```
-then
-```shell
-cargo watch -x run
+nvm alias default 16
 ```
 
-to test(obviously needs database)
+in order to test the project right now just run
+
 ```shell
-cargo test
+make configure
+make build
+make run
+```
+
+going to [LocalHost](http://127.0.0.1:8080/) will now show the home page for Zion!
+
+you can also run the test suite after configuring and building by running
+
+```shell
+make test
 ```
